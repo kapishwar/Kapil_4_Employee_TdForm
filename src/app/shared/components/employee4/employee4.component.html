@@ -1,0 +1,152 @@
+<mat-card class="bg-info">
+  <h2>📋 Employee Leave Application Form 4</h2>
+
+  <form #empform4="ngForm" (ngSubmit)="OnSubmit()">
+    <div class="form-group">
+      <label for="ename">Employee Name</label>
+      <input
+        type="text"
+        name="enmae"
+        title="enmae"
+        ngModel
+        required
+        #ename="ngModel"
+        class="form-control"
+      />
+
+      <strong
+        class="text-danger"
+        *ngIf="ename.touched && ename.hasError('required')"
+      >
+        Employee name is required
+      </strong>
+    </div>
+
+    <div class="form-group">
+      <label for="empId">Employee ID</label>
+      <input
+        type="text"
+        ngModel
+        name="empId"
+        title="empId"
+        #empId="ngModel"
+        class="form-control"
+        required
+      />
+
+      <strong
+        class="text-danger"
+        *ngIf="empId.touched && empId.hasError('required')"
+      >
+        Employee id is required
+      </strong>
+    </div>
+
+    <div class="form-group">
+      <label for="leave">Leave Type</label>
+      <select
+        name="leave"
+        id="leave"
+        ngModel
+        required
+        #leave="ngModel"
+        class="form-control"
+      >
+        <option value="Casual Leave">Casual Leave</option>
+        <option value="Sick Leave">Sick Leave</option>
+        <option value="Earned Leave">Earned Leave</option>
+        <option value="Annual Leave">Annual Leave</option>
+        <option value="Maternity Leave">Maternity Leave</option>
+        <option value="Paternity Leave">Paternity Leave</option>
+        <option value="Marriage Leave">Marriage Leave</option>
+        <option value="Bereavement Leave">Bereavement Leave</option>
+        <option value="Compensatory Off">Compensatory Off</option>
+      </select>
+
+      <strong
+        class="text-danger"
+        *ngIf="leave.touched && leave.hasError('required')"
+      >
+        employe leave type is required
+      </strong>
+    </div>
+
+    <div class="form-group">
+      <label for="fromdate">From Date</label>
+      <input
+        type="date"
+        name="fromdate"
+        class="form-control"
+        title="fromdate"
+        ngModel
+        required
+        #formdate="ngModel"
+        [(ngModel)]="DateFrom"
+      />
+
+      <div
+        class="text-danger"
+        *ngIf="formdate.touched && formdate.hasError('required')"
+      >
+        From date is required
+      </div>
+
+      <label for="todate">To Date</label>
+      <input
+        type="date"
+        name="todate"
+        class="form-control"
+        title="todate"
+        ngModel
+        required
+        #todate="ngModel"
+        [(ngModel)]="DateTo"
+      />
+
+      <div
+        class="text-danger"
+        *ngIf="todate.touched && todate.hasError('required')"
+      >
+        To date is required
+      </div>
+
+      <strong class="text-danger" *ngIf="DateFromTo()">
+        To Date Cannot be less than From Date
+      </strong>
+    </div>
+
+    <div class="form-group">
+      <label for="reason">Reason</label>
+      <textarea
+        name="reason"
+        id="reason"
+        ngModel
+        required
+        #reason="ngModel"
+        class="form-control"
+        minlength="20"
+        rows="3"
+      ></textarea>
+
+      <strong
+        class="text-danger"
+        *ngIf="reason.touched && reason.hasError('required')"
+      >
+        Employee reason is required
+      </strong>
+
+      <strong class="text-danger" *ngIf="reason.hasError('minlength')">
+        Reason minimum 20 charaters
+      </strong>
+    </div>
+
+    <button
+      [disabled]="empform4.invalid"
+      mat-raised-button
+      color="warn"
+      class="w-100"
+    >
+      Apply
+    </button>
+  </form>
+</mat-card>
